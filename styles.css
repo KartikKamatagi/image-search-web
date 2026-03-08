@@ -1,0 +1,162 @@
+/* ...existing code... */
+
+/* Reset & base */
+* { 
+  box-sizing: border-box;
+   margin: 0; 
+   padding: 0;
+   }
+html,body { height: 100%; }
+body {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg,#f5f7fb 0%, #eef3f9 100%);
+  color: #0f1724;
+  -webkit-font-smoothing: antialiased;
+  padding: 28px;
+}
+
+/* Page wrapper */
+h1 {
+  text-align: center;
+  font-size: 2.1rem;
+  margin-bottom: 18px;
+  color: #0b2545;
+  letter-spacing: -0.4px;
+}
+
+/* Search form */
+#searchform {
+  max-width: 900px;
+  margin: 0 auto 22px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(255,255,255,0.65), rgba(255,255,255,0.5));
+  padding: 14px;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(11, 37, 69, 0.08);
+  backdrop-filter: blur(6px);
+}
+
+/* Fix for the input type typo — styles still apply to the element with id */
+#searchBox {
+  flex: 1 1 420px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(15,23,42,0.06);
+  font-size: 16px;
+  outline: none;
+  background: #fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+}
+
+#searchBox:focus {
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  border-color: rgba(175,0,45,0.14);
+}
+
+/* Submit button */
+#searchForm input[type="submit"] {
+  background: linear-gradient(90deg,#ff7a18 0%,#af002d 100%);
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 10px 24px rgba(175,0,45,0.12);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+#searchForm input[type="submit"]:hover { transform: translateY(-2px); }
+
+/* Results grid */
+#storeResults {
+  max-width: 1200px;
+  margin: 20px auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  align-items: start;
+  padding: 6px;
+}
+
+/* Card */
+.result-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 26px rgba(12, 23, 40, 0.06);
+  transition: transform .18s ease, box-shadow .18s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.result-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(12,23,40,0.12); }
+
+.result-card img {
+  display: block;
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+}
+
+
+
+ img {
+  width: 300px;
+  height: 300px;
+  border-radius: 4%;
+  object-fit: cover;
+  gap: 10px;
+  border: 2px solid rgba(255,255,255,0.9);
+}
+
+.name {
+  font-size: 13px;
+  color: #0b2545;
+  font-weight: 600;
+}
+
+/* Action icons / links */
+.card-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.card-actions a {
+  text-decoration: none;
+  color: #6b7280;
+  font-size: 13px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  transition: background .12s ease, color .12s ease;
+}
+
+.card-actions a:hover {
+  background: rgba(11,37,69,0.06);
+  color: #0b2545;
+}
+
+/* Show more button */
+#btn {
+  display: block;
+  margin: 18px auto 40px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(90deg,#0f1724 0%, #1f2b44 100%);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(15,23,42,0.12);
+}
+
+
+@media (max-width: 700px) {
+  #searchForm { padding: 12px; flex-direction: column; gap: 10px; }
+  #searchBox { width: 100%; }
+  #searchForm input[type="submit"] { width: 100%; }
+  .result-card img { height: 160px; }
+}
